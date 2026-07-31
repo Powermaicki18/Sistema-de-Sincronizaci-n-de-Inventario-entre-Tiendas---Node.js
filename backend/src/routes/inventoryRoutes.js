@@ -1,24 +1,23 @@
 import express from "express";
+
 import apiKeyAuth from "../middleware/apiKeyAuth.js";
+
+import inventoryController from "../controllers/inventoryController.js";
 
 const router = express.Router();
 
 router.post(
     "/report-stock",
     apiKeyAuth,
-    (req, res) => {
+    inventoryController.reportStock
+);
 
-        res.status(200).json({
+router.get(
 
-            success: true,
+    "/inventory",
 
-            message: "Authentication successful",
+    inventoryController.getInventory
 
-            store: req.auth
-
-        });
-
-    }
 );
 
 export default router;
