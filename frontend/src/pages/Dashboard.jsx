@@ -1,66 +1,145 @@
 import { useEffect, useState } from "react";
-import api from "../api/api";
+import {getInventory, getStores, getProducts} from "../api/api";
+
+import InventoryTable from "../components/InventoryTable";
+
+import "../styles/dashboard.css";
 
 function Dashboard() {
 
-    const [inventory, setInventory] = useState([]); //guarda el inventario que viene de Node
+    const [inventory, setInventory] = useState([]);
+    const [stores, setStores] = useState([]);
+    const [products, setProducts] = useState([]);
+    const [selectedStore, setSelectedStore] = useState("");
+    const [selectedProduct, setSelectedProduct] = useState("");
+    const [loading, setLoading] = useState(true);
 
-    const [loading, setLoading] = useState(true); //Mientras espera la respuesta del servidor.
-
-    useEffect(() => { //se ejecuta una sola vez cuando la página carga.
-
-        const fetchInventory = async () => {
-
-            try {
-
-                const response = await api.get("/inventory"); //petición al backend
-
-                console.log(response.data); //permitire inspeccionar la respuesta antes de construir la tabla
-
-                setInventory(response.data.data);
-
-            } catch (error) {
-
-                console.error(error);
-
-            } finally {
-
-                setLoading(false);
-
-            }
-
-        };
-
-        fetchInventory();
-
+    useEffect(() => {
+        loadFilters();
     }, []);
+
+    useEffect(() => {
+        loadInventory();
+    }, [selectedStore, selectedProduct]);
+
+    const loadFilters = async () => {
+
+        try {
+            const [
+                storesResponse,
+                productsResponse
+            ] = await Promise.all([
+                getStores(),
+                getProducts()
+            ]);
+
+            setStores(storesResponse.data.data);
+            setProducts(productsResponse.data.data);
+        }
+
+        catch (error) {
+            console.error(error);
+        }
+    };
+
+    const loadInventory = async () => {
+        setLoading(true);
+
+        try {
+            const response = await getInventory(
+                selectedStore,
+                selectedProduct
+            );
+
+            setInventory(response.data.data);
+        }
+
+        catch (error) {
+            console.error(error);
+        }
+
+        finally {
+            setLoading(false);
+        }
+
+    };
 
     return (
 
-        <div>
+        <div className="dashboard">
+            <h1>
+                Inventory Sync System
+            </h1>
 
-            <h1>Inventory Sync System</h1>
+            <p className="subtitle">
+                Centralized Inventory Dashboard
+            </p>
 
+            <div className="filters">
+                <label>
+                    Store
+                    <select
+                        value={selectedStore}
+                        onChange={(e) =>
+                            setSelectedStore(e.target.value)
+                        }
+                    >
+                        <option value="">
+                            All Stores
+                        </option>
+
+                        {
+
+                            stores.map(store => (
+                                <option
+                                    key={store.id}
+                                    value={store.id}
+                                >
+                                    {store.name}
+                                </option>
+                            ))
+                        }
+                    </select>
+                </label>
+                <label>
+                    Product
+                    <select
+                        value={selectedProduct}
+                        onChange={(e) =>
+                            setSelectedProduct(e.target.value)
+                        }
+                    >
+
+                        <option value="">
+                            All Products
+                        </option>
+                        {
+
+                            products.map(product => (
+                                <option
+                                    key={product.id}
+                                    value={product.id}
+                                >
+                                    {product.name}
+                                </option>
+                            ))
+                        }
+                    </select>
+                </label>
+            </div>
             {
-
-                loading ?
-
-                    <p>Loading...</p>
-
+                loading
+                    ?
+                    <p>
+                        Loading...
+                    </p>
                     :
-
-                    <pre>
-
-                    {JSON.stringify(inventory, null, 2)}
-
-                </pre>
-
+                    <InventoryTable
+                        inventory={inventory}
+                    />
             }
-
         </div>
-
     );
-
 }
 
 export default Dashboard;
