@@ -139,7 +139,7 @@ GET /api/products
 ### Clone repository
 
 ```bash
-git clone <repository-url>
+git clone <git@github.com:Powermaicki18/Sistema-de-Sincronizaci-n-de-Inventario-entre-Tiendas---Node.js.git>
 ```
 
 Backend
