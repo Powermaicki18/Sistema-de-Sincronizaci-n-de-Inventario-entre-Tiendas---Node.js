@@ -25,8 +25,8 @@ function InventoryTable({ inventory }) {
                         <td>
                             {
                                 item.lowStock
-                                    ? "⚠️ Low Stock"
-                                    : "✅ OK"
+                                    ? "Low Stock"
+                                    : "OK"
                             }
                         </td>
                     </tr>
