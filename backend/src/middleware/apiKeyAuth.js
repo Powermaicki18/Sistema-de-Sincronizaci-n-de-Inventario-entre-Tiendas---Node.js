@@ -31,10 +31,14 @@ const apiKeyAuth = async (req, res, next) => {
             storeName: store.name
         };
 
+        console.log(
+            `Store authenticated: ${store.name} (${store.id})`
+        );
+
         next();
 
     } catch (err) {
-
+        console.error("Authentication error:", err);
         return res.status(500).json({
             success: false,
             message: "Authentication error"
