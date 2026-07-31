@@ -1,9 +1,11 @@
 {
   "name": "inventory-sync-system",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Inventory Synchronization API",
+  "main": "src/server.js",
   "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "private": true,
