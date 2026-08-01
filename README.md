@@ -203,3 +203,6 @@ VITE_API_URL=http://localhost:3000/api
 Developed by:
 
 **Miguel Nieto**
+
+Link to watch a development of the challenge: https://youtu.be/cagz11e42Eg 
+
